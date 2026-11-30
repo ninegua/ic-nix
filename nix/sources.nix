@@ -1,8 +1,8 @@
 { fetchgit }: {
   ic = fetchgit {
     url = "https://github.com/dfinity/ic"; # master
-    rev = "5c2c0c5bc886df2c297c9340e9586bdfd122c323"; # pin
-    sha256 = "10kbn1p0a8fd4vbgxy48c12wxicbx57zrq6kgz1rmf1nidbxc6c4";
+    rev = "eb8309488f14e1415ff6567bd706d514a5167b94"; # pin
+    sha256 = "0ny724q8s6c29kqqmfl5x6vlcqlabxvs55ajybdbs4r18by08azi";
   };
   icx-proxy = fetchgit {
     url = "https://github.com/dfinity/icx-proxy"; # master
@@ -21,8 +21,8 @@
   };
   motoko = fetchgit {
     url = "https://github.com/dfinity/motoko"; # master
-    rev = "aa81ff31fcdcd0a3e39be07ed5bf79e324bd34bf";
-    sha256 = "0rgf3w74sqszma61saq7ckzsklxvxris907w9qrw9ackkrg1xr84";
+    rev = "3ca1efc56c0b13f3e6d324e918cd03e95a2eca8e";
+    sha256 = "1a8snvwh4bkic0wvvj3qphddbg8jjp9ix32hs6a8jzqrd0c74vi7";
   };
   motoko-base = fetchgit {
     url = "https://github.com/dfinity/motoko-base"; # next-moc
@@ -36,8 +36,8 @@
   };
   sdk = fetchgit {
     url = "https://github.com/dfinity/sdk"; # master
-    rev = "b038e268df7dfa4b26c8f669c38644a8a0f1dd01";
-    sha256 = "0zb8ddcrwr8svds4w5l7fad35ywzp7zlvdbk2xmkk5d9rj7h01vv";
+    rev = "0418db3d5d53c8ee41c504a91af582e32ee6adbe";
+    sha256 = "0rc4c62iriviqwi2sypq10ay3idd41zw2cmcxi4zq8mzq2x7fyvg";
   };
   lmdb = fetchgit {
     url = "https://git.openldap.org/openldap/openldap.git"; # mdb.master
@@ -81,12 +81,12 @@
   };
   icp-cli = fetchgit {
     url = "https://github.com/dfinity/icp-cli"; # main
-    rev = "d2f41d941a67cd9cbece22bc809f795b9de0904b";
-    sha256 = "17kbd1h6agf18cfndah0cfisb45gywwjgv3pgmi1vjwp9766vw4s";
+    rev = "764650f7d6c21459efe81cc1826afcd37b88f435";
+    sha256 = "1mj1fsmjahmyambpqn6cjbrjfqxzkwkpv5v5f1pas8q58aqy7s6s";
   };
   icp-cli-network-launcher = fetchgit {
     url = "https://github.com/dfinity/icp-cli-network-launcher"; # main
-    rev = "7c94afbec98106151091229cf1c917f3a96eb831";
-    sha256 = "0p8h8r2iwdvdy7xdhg8mragrj8k1hxvz9dm59djnzsv82anr8v0x";
+    rev = "206cc99471e365cd60f32d75ae3728de5badc3b8";
+    sha256 = "19gkqv6nf4vxn2angni7k1qqcbgn7wckrsrjcgw6krlnf3swwbk4";
   };
 }
