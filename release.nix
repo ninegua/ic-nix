@@ -19,7 +19,6 @@ let
     "sns-wasm-canister.wasm"
     "ic-ckbtc-minter.wasm"
     "sns-root-canister.wasm"
-    "sns-governance-canister.wasm"
     "sns-swap-canister.wasm"
     "ic-icrc1-ledger.wasm"
     "ic-icrc1-archive.wasm"
