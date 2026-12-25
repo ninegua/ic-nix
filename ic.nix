@@ -29,7 +29,6 @@ let
     "ledger-canister" = "rs/ledger_suite/icp/ledger/";
     "genesis-token-canister" = "rs/nns/gtc/";
     "governance-canister" = "rs/nns/governance/";
-    "sns-governance-canister" = "rs/sns/governance/";
     "root-canister" = "rs/nns/handlers/root/impl/";
     "sns-root-canister" = "rs/sns/root/";
     "lifeline" = "rs/nns/handlers/lifeline/impl/";
