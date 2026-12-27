@@ -112,7 +112,9 @@ let
         lib.optionals (!isDev) [
           "-Lnative=${lzma-static.out}/lib"
           "-lstatic=lzma"
-        ]);
+        ]) ++ lib.optional (target == "wasm32-unknown-unknown") ''
+          --cfg getrandom_backend="unsupported"
+        '';
       RUST_SRC_PATH = "${rust-stable}/lib/rustlib/src/rust/library";
       preConfigure = lib.optional stdenv.isDarwin [
         "echo CXX=${pkgs.cxx-wrapper}/bin/clang++wrapper"
