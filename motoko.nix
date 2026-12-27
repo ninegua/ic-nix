@@ -28,30 +28,23 @@ let
     buildInputs = with ocamlPackages; [ dedent core ppx_jane iter uutf fmt ];
   };
 
-  rtsBuildInputs = with pkgs;
+  llvmPackages = pkgs.llvmPackages_21;
+
+  rtsBuildInputs =
     [
-      llvmPackages_19.clang
-      llvmPackages_19.bintools
-      rust-nightly
-      wasmtime
-      rust-bindgen
-      python3
-    ] ++ pkgs.lib.optional pkgs.stdenv.isDarwin [ libiconv ];
+      llvmPackages.clang
+      llvmPackages.bintools
+      pkgs.rust-nightly
+      pkgs.wasmtime
+      pkgs.rust-bindgen
+      pkgs.python3
+    ] ++ pkgs.lib.optional pkgs.stdenv.isDarwin [ pkgs.libiconv ];
 
   llvmEnv = ''
-    # When compiling to wasm, we want to have more control over the flags,
-    # so we do not use the nix-provided wrapper in clang
-    export WASM_CLANG="clang-19"
+    export WASM_CLANG="clang-21"
     export WASM_LD=wasm-ld
-    # because we use the unwrapped clang, we have to pass in some flags/paths
-    # that otherwise the wrapped clang would take care for us
-    export WASM_CLANG_LIB="${pkgs.llvmPackages_19.clang-unwrapped.lib}"
-
-    # When compiling natively, we want to use `clang` (which is a nixpkgs
-    # provided wrapper that sets various include paths etc).
-    # But for some reason it does not handle building for Wasm well, so
-    # there we use plain clang-13. There is no stdlib there anyways.
-    export CLANG="${pkgs.clang_18}/bin/clang"
+    export WASM_CLANG_LIB="${llvmPackages.clang-unwrapped.lib}"
+    # export CLANG="${llvmPackages.clang}/bin/clang"
   '';
   commonBuildInputs = with pkgs; [
     dune_3
