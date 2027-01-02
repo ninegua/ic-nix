@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation rec {
   pname = "rocksdb";
-  version = "8.10.0";
+  version = "11.13.2";
 
   src = fetchFromGitHub {
     owner = "facebook";
     repo = pname;
     rev = "v${version}";
-    sha256 = "sha256-KGsYDBc1fz/90YYNGwlZ0LUKXYsP1zyhP29TnRQwgjQ=";
+    sha256 = "sha256-6XksZZ4/AXISYijUmWEXe+IEXW3AcKbS3Tzek4xr/L4=";
   };
 
   nativeBuildInputs = [ cmake ninja ];

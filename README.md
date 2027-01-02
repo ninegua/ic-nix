@@ -69,7 +69,7 @@ Releases are built against the latest main branches of each project at the time.
 
 Supported platforms and nixpkgs:
 
-|                  | 25.11    |
+|                  | 26.05    |
 | -------------    | -------- |
 | darwin x86_64    |    ❌    |
 | linux  x86_64    |    ✅︎    |

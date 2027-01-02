@@ -1,8 +1,8 @@
 { fetchgit }: {
   ic = fetchgit {
     url = "https://github.com/dfinity/ic"; # master
-    rev = "5c2c0c5bc886df2c297c9340e9586bdfd122c323"; # pin
-    sha256 = "10kbn1p0a8fd4vbgxy48c12wxicbx57zrq6kgz1rmf1nidbxc6c4";
+    rev = "7a4b215330c455badfad2721089dc71363babffa"; # pin
+    sha256 = "0nvhk6988mws0ncha287lp67zqgbzh625065zsifqzixabm0fzgv";
   };
   icx-proxy = fetchgit {
     url = "https://github.com/dfinity/icx-proxy"; # master
@@ -21,8 +21,8 @@
   };
   motoko = fetchgit {
     url = "https://github.com/dfinity/motoko"; # master
-    rev = "aa81ff31fcdcd0a3e39be07ed5bf79e324bd34bf";
-    sha256 = "0rgf3w74sqszma61saq7ckzsklxvxris907w9qrw9ackkrg1xr84";
+    rev = "13917257f3b9f47e6e254f957303fec05ae8ad02";
+    sha256 = "11h0r35z45kvax1w741zvn4nkkmh7x877kqfdlia11l33f7ggjvc";
   };
   motoko-base = fetchgit {
     url = "https://github.com/dfinity/motoko-base"; # next-moc
@@ -36,8 +36,8 @@
   };
   sdk = fetchgit {
     url = "https://github.com/dfinity/sdk"; # master
-    rev = "b038e268df7dfa4b26c8f669c38644a8a0f1dd01";
-    sha256 = "0zb8ddcrwr8svds4w5l7fad35ywzp7zlvdbk2xmkk5d9rj7h01vv";
+    rev = "0418db3d5d53c8ee41c504a91af582e32ee6adbe";
+    sha256 = "0rc4c62iriviqwi2sypq10ay3idd41zw2cmcxi4zq8mzq2x7fyvg";
   };
   lmdb = fetchgit {
     url = "https://git.openldap.org/openldap/openldap.git"; # mdb.master
@@ -61,8 +61,8 @@
   };
   candid = fetchgit {
     url = "https://github.com/dfinity/candid"; # master
-    rev = "96fd262e0e7e9d0df16751bd745b52a236eac1be";
-    sha256 = "1knp3rn5qizl8q5866qq9f7skvxp8j5kk5cgnzkkvcpjif25xrrk";
+    rev = "b1b24471614cd7bd0923281b9b45d8c8874aee5b";
+    sha256 = "1256i7cca6fm80pf7ixi1f66iz4qs9fw90q07qdwlfsvy1wanhi8";
   };
   candid-extractor = fetchgit {
     url = "https://github.com/dfinity/candid-extractor"; # main
@@ -71,8 +71,8 @@
   };
   agent-rs = fetchgit {
     url = "https://github.com/dfinity/agent-rs"; # main
-    rev = "cf970ece984644a670fe1d21648b545474aa2aef";
-    sha256 = "0dm6zf4iyn81fv4kk1kbvw87hr4s21ymzs4m6v5y41cw73s3ps94";
+    rev = "775186dc572d874418ce87e5e9890e706bc5b836";
+    sha256 = "0rp76gllyg90hcmgjgz16rqwawslyxi06zk5s2gcqckxlnz39ppb";
   };
   dfx-extensions = fetchgit {
     url = "https://github.com/dfinity/dfx-extensions"; # main
@@ -81,12 +81,12 @@
   };
   icp-cli = fetchgit {
     url = "https://github.com/dfinity/icp-cli"; # main
-    rev = "d2f41d941a67cd9cbece22bc809f795b9de0904b";
-    sha256 = "17kbd1h6agf18cfndah0cfisb45gywwjgv3pgmi1vjwp9766vw4s";
+    rev = "713163331b41c07a4e3d830bc797c5ff83fc19e4";
+    sha256 = "1izs0zpg2l3flbjjqnfim9z8s9swczky91ysqixw2hch3xj3ykmg";
   };
   icp-cli-network-launcher = fetchgit {
     url = "https://github.com/dfinity/icp-cli-network-launcher"; # main
-    rev = "7c94afbec98106151091229cf1c917f3a96eb831";
-    sha256 = "0p8h8r2iwdvdy7xdhg8mragrj8k1hxvz9dm59djnzsv82anr8v0x";
+    rev = "4e10f418eaf96b5f8d9ce5f7e318c6db04130455";
+    sha256 = "0wgsjdcdz86kw649n4c7mm8g5xm007ihsmkfk0cvwd4xhqfm00vl";
   };
 }

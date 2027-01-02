@@ -1,11 +1,11 @@
 diff --git a/Cargo.toml b/Cargo.toml
-index 42037086..ba957b5a 100644
+index d14361af..322b8b10 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -60,7 +60,7 @@ ic-ed25519 = "0.6.0"
  ic-ledger-types = "0.16.0"
  ic-management-canister-types = { version = "0.9.0" }
- ic-utils = { version = "0.49.1" }
+ ic-utils = { version = "0.50.0" }
 -icp-app = { path = "crates/icp-app" }
 +icp-app = { path = "crates/icp-app", default-features = false }
  # Published crates. The four below go to crates.io with each icp-cli release,
@@ -33,7 +33,7 @@ index c14ae86a..5f669bde 100644
  num-bigint = { workspace = true }
  num-traits = { workspace = true }
 diff --git a/crates/icp-app/src/context/init.rs b/crates/icp-app/src/context/init.rs
-index 293b645d..e4c7a0d7 100644
+index 52fcd74d..50dc5ab2 100644
 --- a/crates/icp-app/src/context/init.rs
 +++ b/crates/icp-app/src/context/init.rs
 @@ -241,6 +241,7 @@ pub fn initialize(
@@ -45,7 +45,7 @@ index 293b645d..e4c7a0d7 100644
          keyring::set_default_credential_builder(Box::new(
              crate::identity::keyring_mock::MockKeyring {
 diff --git a/crates/icp-app/src/identity/key.rs b/crates/icp-app/src/identity/key.rs
-index 8dbf414a..3b7fd003 100644
+index e79e71e9..22e6efca 100644
 --- a/crates/icp-app/src/identity/key.rs
 +++ b/crates/icp-app/src/identity/key.rs
 @@ -13,6 +13,7 @@ use ic_agent::{
@@ -187,7 +187,7 @@ index 8dbf414a..3b7fd003 100644
 +        #[cfg(feature = "keyring")]
          CreateFormat::Keyring => {
              let pem = doc
-                 .to_pem(PrivateKeyInfo::PEM_LABEL, Default::default())
+                 .to_pem(PrivateKeyInfoRef::PEM_LABEL, Default::default())
 @@ -1052,6 +1071,7 @@ pub fn create_identity(
      // Whether a session key was just stored in the keyring that must be rolled back if the
      // writes below fail: the manifest would never be written, so `identity remove` could not
@@ -427,7 +427,7 @@ index 8dbf414a..3b7fd003 100644
 +        #[cfg(feature = "keyring")]
          CreateFormat::Keyring => {
              let pem = doc
-                 .to_pem(PrivateKeyInfo::PEM_LABEL, Default::default())
+                 .to_pem(PrivateKeyInfoRef::PEM_LABEL, Default::default())
 @@ -1885,6 +1940,7 @@ pub fn create_pending_delegation(
      let doc = key.to_pkcs8_der().expect("infallible PKI encoding");
  
@@ -435,7 +435,7 @@ index 8dbf414a..3b7fd003 100644
 +        #[cfg(feature = "keyring")]
          CreateFormat::Keyring => {
              let pem = doc
-                 .to_pem(PrivateKeyInfo::PEM_LABEL, Default::default())
+                 .to_pem(PrivateKeyInfoRef::PEM_LABEL, Default::default())
 @@ -2075,12 +2131,14 @@ pub enum ExportIdentityError {
      #[snafu(display("failed to read password: {message}"))]
      GetPasswordForExport { message: String },
@@ -558,7 +558,7 @@ index 941355b4..4cffd13b 100644
          StorageMode::Password => {
              let password = if let Some(path) = &args.storage_password_file {
 diff --git a/crates/icp-cli/src/commands/identity/import.rs b/crates/icp-cli/src/commands/identity/import.rs
-index 751952f3..8d587393 100644
+index 6037dada..7ffa3140 100644
 --- a/crates/icp-cli/src/commands/identity/import.rs
 +++ b/crates/icp-cli/src/commands/identity/import.rs
 @@ -80,6 +80,7 @@ pub(crate) struct ImportArgs {

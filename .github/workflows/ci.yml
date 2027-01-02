@@ -12,15 +12,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        channel: [ '25.11' ]
+        channel: [ '26.05' ]
         os: [ ubuntu-latest, macos-26 ]
         include:
           - os: ubuntu-latest
             prefix: nixos
           - os: macos-26
             prefix: nixpkgs
-          - channel: '25.11'
-            channel-darwin: '25.11-darwin'
+          - channel: '26.05'
+            channel-darwin: '26.05-darwin'
 
     steps:
     - uses: actions/checkout@v6
@@ -51,7 +51,7 @@ jobs:
       fail-fast: false
       matrix:
         project: [ 'motoko', 'ic-no-shell', 'sdk', 'utils', 'icp-cli' ]
-        channel: [ '25.11' ]
+        channel: [ '26.05' ]
         os: [ ubuntu-latest, macos-26 ]
         include:
           - os: ubuntu-latest
@@ -60,8 +60,8 @@ jobs:
           - os: macos-26
             prefix: nixpkgs
             name: darwin
-          - channel: '25.11'
-            channel-darwin: '25.11-darwin'
+          - channel: '26.05'
+            channel-darwin: '26.05-darwin'
 
     env:
       OBJC_DISABLE_INITIALIZE_FORK_SAFETY: YES
